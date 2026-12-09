@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@rezor/web playground</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%2361afef'/><path d='M4 12V4h4.5a2.5 2.5 0 0 1 0 5H4m4.5 0L12 12' stroke='%23fff' stroke-width='1.8' fill='none'/></svg>" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><b>@rezor/web</b> <span>playground</span></div>
+      <label class="field">
+        <span class="sr-only">Example</span>
+        <select id="example" aria-label="Example"></select>
+      </label>
+      <div class="spacer"></div>
+      <label class="toggle" title="Compile with dev checks (the compiler's `dev` option)">
+        <input id="dev" type="checkbox" checked />
+        <span>dev checks</span>
+      </label>
+      <button id="share" type="button" title="Copy a link to this code">Copy link</button>
+    </header>
+
+    <main class="layout" id="layout">
+      <section class="pane editor-pane" aria-label="Source">
+        <div class="pane-head">
+          <span class="pane-title">App.tsx</span>
+          <span class="hint">⌘S reruns</span>
+        </div>
+        <div class="pane-body" id="editor"></div>
+      </section>
+
+      <div class="gutter gutter-x" id="gutter-x" role="separator" aria-orientation="vertical"></div>
+
+      <section class="pane result-pane" id="result">
+        <div class="pane-head">
+          <div class="tabs" role="tablist" aria-label="Result">
+            <button class="tab" id="tab-preview" type="button" role="tab" aria-controls="view-preview" data-view="preview">
+              Preview
+            </button>
+            <button class="tab" id="tab-compiled" type="button" role="tab" aria-controls="view-compiled" data-view="compiled">
+              Compiled
+            </button>
+          </div>
+          <span class="status" id="status"></span>
+          <button class="icon-button" id="rerun" type="button" title="Rerun (⌘S)">↻ Rerun</button>
+        </div>
+
+        <div class="views">
+          <div class="view preview-view" id="view-preview" role="tabpanel" aria-labelledby="tab-preview">
+            <div class="error-bar" id="error-bar" hidden>
+              <span class="error-text" id="error-bar-text"></span>
+              <button class="error-link" id="error-bar-view" type="button">View error</button>
+            </div>
+            <div class="preview-host" id="preview"></div>
+            <div class="console" id="console-pane">
+              <div class="pane-head console-head">
+                <button class="console-toggle" id="console-toggle" type="button" aria-expanded="true" aria-controls="console">
+                  <span class="chevron" aria-hidden="true">▾</span> Console <span class="count" id="console-count" hidden></span>
+                </button>
+                <button class="icon-button" id="console-clear" type="button" title="Clear console">Clear</button>
+              </div>
+              <div class="console-body" id="console" role="log" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="view compiled-view" id="view-compiled" role="tabpanel" aria-labelledby="tab-compiled">
+            <div id="output"></div>
+            <pre class="compile-error" id="compile-error" hidden></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

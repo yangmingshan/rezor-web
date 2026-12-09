@@ -20,5 +20,5 @@
       "@rezor/web/*": ["./src/*.ts"]
     }
   },
-  "include": ["src", "test", "examples", "scripts", "vite.config.ts", "bench/rezor", "bench/build.ts", "bench/run.ts"]
+  "include": ["src", "test", "examples", "playground", "scripts", "vite.config.ts", "bench/rezor", "bench/build.ts", "bench/run.ts"]
 }

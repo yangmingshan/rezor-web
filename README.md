@@ -49,6 +49,8 @@ Conditions are ternaries and lists are `.map`:
 ```sh
 pnpm install
 pnpm dev                          # run the examples (counter, todos)
+pnpm playground                   # edit a component, see the compiled output and run it
+pnpm playground:build             # the playground as a static site, in playground/dist
 pnpm test                         # vitest + happy-dom
 pnpm typecheck                    # tsc
 pnpm compile examples/Todos.tsx   # print the compiled output of a file

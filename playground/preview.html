@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Preview</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: light;
+        font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+        color: #1d2330;
+        --muted: #6b7280;
+        --line: #d5dae3;
+        --soft: #f4f6fa;
+      }
+      body { margin: 0; padding: 20px 24px; }
+      h1 { font-size: 1.4em; margin: 0 0 12px; }
+      h3 { font-size: 1em; margin: 0 0 10px; }
+      button {
+        font: inherit;
+        padding: 4px 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:hover { background: var(--soft); }
+      button:active { background: #e8ebf2; }
+      button:disabled { opacity: 0.5; cursor: default; }
+      input {
+        font: inherit;
+        padding: 4px 8px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        min-width: 0;
+      }
+      .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+      .empty, .remaining { color: var(--muted); }
+      .remove { border: none; background: none; color: var(--muted); padding: 0 6px; font-size: 1.1em; }
+      .remove:hover { color: #d33; background: none; }
+
+      .counter { display: flex; gap: 8px; align-items: center; }
+      .counter output { min-width: 3ch; text-align: center; font-size: 1.3em; font-variant-numeric: tabular-nums; }
+
+      .todos form { display: flex; gap: 8px; }
+      .todos form input { flex: 1; }
+      .todos .filter { margin-top: 10px; }
+      .todos ul { list-style: none; padding: 0; }
+      .todos li { display: flex; gap: 8px; align-items: center; padding: 3px 0; }
+      .todos li span { flex: 1; cursor: pointer; }
+      .todos li.done span { text-decoration: line-through; color: var(--muted); }
+
+      .card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px 16px; }
+      .card > :not(h3) { margin-right: 8px; }
+      .badge {
+        display: inline-block;
+        padding: 3px 12px;
+        border-radius: 999px;
+        background: var(--soft);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .keyed { list-style: none; padding: 0; margin: 0; }
+      .keyed li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px;
+        margin-bottom: 6px;
+        border-left: 4px solid;
+        border-radius: 6px;
+        background: var(--soft);
+      }
+      .keyed .swatch { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+      .keyed b { width: 2.5em; }
+      .keyed small { color: var(--muted); width: 3.5em; }
+      .keyed input { flex: 1; }
+
+      .stopwatch .time { display: block; font-size: 2.6em; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .stopwatch ol { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+      .clock { margin: 0; display: inline-flex; flex-direction: column; align-items: center; gap: 8px; }
+      .clock figcaption { color: var(--muted); font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <script type="module" src="./src/preview.ts"></script>
+  </body>
+</html>
