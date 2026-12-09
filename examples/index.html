@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@rezor/web examples</title>
+    <link rel="icon" href="data:," />
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; max-width: 32rem; margin: 2rem auto; padding: 0 1rem; }
+      .counter { display: flex; gap: 0.5rem; align-items: center; }
+      .counter output { min-width: 2ch; text-align: center; }
+      .todos li { display: flex; gap: 0.5rem; }
+      .todos li span { cursor: pointer; flex: 1; }
+      .todos li.done span { text-decoration: line-through; color: #888; }
+      .empty, .remaining { color: #666; }
+    </style>
+  </head>
+  <body>
+    <div id="counter"></div>
+    <div id="todos"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+{
+  "name": "@rezor/web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rezor architecture on the Web: React Hooks for state, JSX compiled to fine-grained DOM updates, no VDOM.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./internal": "./src/internal.ts",
+    "./babel": "./src/babel/index.ts",
+    "./vite": "./src/vite.ts",
+    "./jsx-runtime": "./src/jsx-runtime.ts",
+    "./jsx-dev-runtime": "./src/jsx-dev-runtime.ts"
+  },
+  "scripts": {
+    "dev": "vite --config vite.config.ts examples",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "compile": "node scripts/compile.ts",
+    "bench": "node bench/run.ts",
+    "bench:build": "node bench/build.ts"
+  },
+  "dependencies": {
+    "@babel/core": "^8.1.5"
+  },
+  "peerDependencies": {
+    "vite": ">=7"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@solidjs/web": "^2.0.4",
+    "@tsrx/oxc": "0.24.0",
+    "@types/node": "^26.6.11",
+    "happy-dom": "^21.0.4",
+    "octane": "0.31.0",
+    "playwright-core": "^1.65.2",
+    "solid-js": "^2.0.4",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
